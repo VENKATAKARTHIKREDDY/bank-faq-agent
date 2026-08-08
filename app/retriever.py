@@ -13,7 +13,7 @@ def cosine_similarity(vector_a, vector_b):
     return dot_product / (magnitude_a * magnitude_b)
 
 
-def retrieve(query_embedding, vector_store):
+def retrieve(query_embedding, vector_store, threshold=0.70):
     best_chunk = None
     best_score = -1
 
@@ -26,5 +26,8 @@ def retrieve(query_embedding, vector_store):
         if score > best_score:
             best_score = score
             best_chunk = item["chunk"]
+
+    if best_score < threshold:
+        return None, best_score
 
     return best_chunk, best_score
