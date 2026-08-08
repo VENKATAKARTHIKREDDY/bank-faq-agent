@@ -14,10 +14,10 @@ def main():
 
     print("Vector store size:", len(vector_store))
 
-    # 2. User query
+    # 2. Get question from user
     query = input("\nAsk your question: ")
 
-    # 3. Create embedding for the query
+    # 3. Create embedding for the user question
     query_embedding = create_embedding(query)
 
     # 4. Retrieve the most relevant FAQ
@@ -35,7 +35,13 @@ def main():
     print("\nSimilarity score:")
     print(best_score)
 
-    # 5. Generate final answer
+    # 5. Check whether a relevant FAQ was found
+    if best_chunk is None:
+        print("\nFinal answer:")
+        print("I don't have enough information to answer that.")
+        return
+
+    # 6. Generate final answer using Gemini
     answer = generate_answer(
         context=best_chunk,
         question=query
