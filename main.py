@@ -32,22 +32,28 @@ def main():
         query_embedding = create_embedding(query)
 
         # Retrieve the most relevant FAQ
-        best_chunk, best_score = retrieve(
+        retrieved_items = retrieve(
             query_embedding,
-            vector_store
+            vector_store,
+            top_k=3,
+            threshold=0.70
         )
 
-        # If no relevant FAQ was found
-        if best_chunk is None:
+        if not retrieved_items:
             print("\nAnswer:")
             print("I don't have enough information to answer that.")
             continue
 
-        # Generate final answer
+        context = "\n\n".join(
+            item["chunk"]
+            for item in retrieved_items
+        )
+
         answer = generate_answer(
-            context=best_chunk,
+            context=context,
             question=query
         )
+
 
         print("\nAnswer:")
         print(answer)
